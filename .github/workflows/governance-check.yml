@@ -37,16 +37,16 @@ on:
     outputs:
       has_issues:
         description: "Whether any governance issues were found"
-        type: string
+        value: ${{ jobs.governance-check.outputs.has_issues }}
       has_critical:
         description: "Whether critical governance issues were found"
-        type: string
+        value: ${{ jobs.governance-check.outputs.has_critical }}
       total_issues:
         description: "Total number of governance issues"
-        type: string
+        value: ${{ jobs.governance-check.outputs.total_issues }}
       max_risk:
         description: "Maximum risk level detected (1-5)"
-        type: string
+        value: ${{ jobs.governance-check.outputs.max_risk }}
 
 permissions:
   contents: read
