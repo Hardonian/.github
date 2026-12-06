@@ -1,0 +1,27 @@
+name: Reusable Strict TypeScript Check
+on:
+  workflow_call:
+    inputs:
+      src_dir:
+        required: false
+        default: 'src'
+        type: string
+jobs:
+  typecheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pure-JS TypeScript 5.9 + Node types
+        run: npm install -g typescript@5.9 @types/node
+      - name: Run strict typecheck
+        run: |
+          FILES=$(find "${{ inputs.src_dir }}" -name '*.ts' 2>/dev/null || true)
+          if [ -n "$FILES" ]; then
+            tsc --noEmit --strict --target ES2022 --module NodeNext --moduleResolution NodeNext \
+              --typeRoots "$(npm root -g)/@types" --types node $FILES
+          else
+            echo "No .ts files found in ${{ inputs.src_dir }}."
+          fi

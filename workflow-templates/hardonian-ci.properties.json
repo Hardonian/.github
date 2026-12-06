@@ -1,0 +1,6 @@
+{
+  "name": "Hardonian Standard CI",
+  "description": "Enforces SPDX headers, ATTRIBUTION.md, secret scanning, strict TypeScript, and Rust checks.",
+  "iconName": "octicon shield-check",
+  "categories": ["TypeScript", "Rust", "Automation"]
+}

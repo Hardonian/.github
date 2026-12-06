@@ -1,0 +1,9 @@
+name: Hardonian Standard CI
+on: [push, pull_request]
+jobs:
+  spdx-audit:
+    uses: Hardonian/.github/.github/workflows/reusable-spdx-secret-audit.yml@main
+  ts-strict:
+    uses: Hardonian/.github/.github/workflows/reusable-ts-strict.yml@main
+  rust-check:
+    uses: Hardonian/.github/.github/workflows/reusable-rust-check.yml@main

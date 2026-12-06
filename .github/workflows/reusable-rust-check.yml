@@ -1,0 +1,14 @@
+name: Reusable Rust Workspace Check
+on:
+  workflow_call:
+jobs:
+  rust-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Cargo check & test
+        if: hashFiles('Cargo.toml') != ''
+        run: |
+          cargo check --workspace
+          cargo test --workspace
