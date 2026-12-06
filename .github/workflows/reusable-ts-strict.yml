@@ -20,7 +20,7 @@ jobs:
         run: |
           FILES=$(find "${{ inputs.src_dir }}" -name '*.ts' 2>/dev/null || true)
           if [ -n "$FILES" ]; then
-            tsc --noEmit --strict --target ES2022 --module NodeNext --moduleResolution NodeNext \
+            tsc --noEmit --strict --allowImportingTsExtensions --target ES2022 --module NodeNext --moduleResolution NodeNext \
               --typeRoots "$(npm root -g)/@types" --types node $FILES
           else
             echo "No .ts files found in ${{ inputs.src_dir }}."
